@@ -1,0 +1,35 @@
+title: Consulta DNS a dominio lookalike dos Correios
+id: 8f3ka91c-2026-4c14-9e67-690000000001
+status: test
+description: >
+  Detecta resolucao DNS ou acesso via proxy a dominio que contem a marca
+  "correios" fora do dominio oficial correios.com.br. Responde a pergunta
+  "alguem clicou?" apos uma campanha de phishing com a isca da taxa de
+  encomenda. Regra de laboratorio, derivada dos IOCs deste repositorio;
+  validar no ambiente antes de promover para producao.
+references:
+  - relatorio-investigacao-phishing.md (secoes 4.4, 5 e 7)
+author: Gleison Trevisol Furini
+date: 2026-12-15
+logsource:
+  category: dns_query
+detection:
+  selection_marca:
+    QueryName|contains: 'correios'
+  filter_oficial:
+    QueryName|endswith:
+      - 'correios.com.br'
+      - 'correios.com'
+  filter_interno:
+    QueryName|contains:
+      - 'correios.example'   # amostra simulada deste laboratorio
+  condition: selection_marca and not 1 of filter_*
+falsepositives:
+  - Ferramenta de seguranca resolvendo o nome para analise (sandbox, gateway)
+  - Dominio citado em relatorio ou base de ameacas sendo consultado pela equipe
+  - Dominio legitimo de terceiro contendo a palavra (ex.: blog sobre os Correios)
+level: medium
+tags:
+  - attack.initial_access
+  - attack.t1566.002
+  - attack.t1583.001
