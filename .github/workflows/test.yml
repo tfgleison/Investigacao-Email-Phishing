@@ -1,0 +1,14 @@
+name: testes
+on: [push, pull_request]
+jobs:
+  parse-eml:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rodar o extrator sobre a amostra
+        run: python3 parse_eml.py amostra/amostra-simulada.eml
+      - name: Testes automaticos
+        run: python3 -m unittest test_parse_eml.py -v
