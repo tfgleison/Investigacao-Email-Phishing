@@ -1,0 +1,38 @@
+Return-Path: <bounce@envios-rapidos.example>
+Received: from mail.envios-rapidos.example (mail.envios-rapidos.example [203.0.113.45])
+        by mx.empresa.example with ESMTPS id 8f3ka91
+        for <usuario@empresa.example>;
+        Mon, 14 Dec 2026 09:12:44 -0300
+Authentication-Results: mx.empresa.example;
+        spf=fail (sender IP is 203.0.113.45) smtp.mailfrom=envios-rapidos.example;
+        dkim=none;
+        dmarc=fail (p=none) header.from=correios-entregas.example
+Received: from localhost (unknown [198.51.100.23])
+        by mail.envios-rapidos.example with ESMTP id 41bd77
+        Mon, 14 Dec 2026 09:12:31 -0300
+From: "Correios - Central de Entregas" <atendimento@correios-entregas.example>
+Reply-To: suporte-entregas@resposta-rapida.example
+To: <usuario@empresa.example>
+Subject: URGENTE: sua encomenda sera devolvida hoje - regularize a taxa
+Date: Mon, 14 Dec 2026 09:12:28 -0300
+Message-ID: <20261214091228.8f3ka91@envios-rapidos.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset="UTF-8"
+X-Mailer: PHPMailer 6.8.0
+
+<html>
+  <body>
+    <p>Prezado cliente,</p>
+    <p>Identificamos uma pendencia na entrega da sua encomenda.
+    Para evitar a devolucao ao remetente <strong>hoje</strong>, e necessario
+    pagar a taxa de regularizacao de R$ 67,69 via Pix.</p>
+    <p>
+      <a href="https://correios-taxa-regularizacao.example/pagar?codigo=BR123456789">
+        Acompanhar e regularizar em www.correios.com.br
+      </a>
+    </p>
+    <p>Caso o pagamento nao seja confirmado em 2 horas, a encomenda sera
+    devolvida e uma nova taxa de reenvio sera cobrada.</p>
+    <p>Central de Entregas</p>
+  </body>
+</html>
