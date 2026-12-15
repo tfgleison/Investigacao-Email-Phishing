@@ -1,0 +1,15 @@
+# Integridade da evidência — Projeto 2 (Investigação de phishing)
+# AMOSTRA CONGELADA em 14/12/2026 (versão final: DMARC p=none, taxa de
+# R$ 67,69 via Pix). A partir daqui o .eml não é mais editado: qualquer
+# alteração futura gera uma nova versão da amostra e um novo hash.
+# O hash válido é o calculado pelo autor, na máquina dele, depois do
+# congelamento — preencher no Passo 1, antes de qualquer análise.
+# Comando (Mac):    shasum -a 256 amostra/amostra-simulada.eml
+# Comando (Windows): Get-FileHash .\amostra\amostra-simulada.eml -Algorithm SHA256
+
+arquivo: amostra/amostra-simulada.eml
+algoritmo: SHA-256
+hash: 53717f33dbae03211516d43ea90ed2fdfb7d3ad49dad522bce93ad642bc4b8bb
+data_hora_coleta: 14/12/2026 15:34 -03 (America/Sao_Paulo)
+coletado_por: Gleison Trevisol Furini
+origem: amostra simulada de laboratório (domínios .example, IPs de documentação)

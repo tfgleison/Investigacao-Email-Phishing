@@ -1,0 +1,9 @@
+tipo,indicador_defanged,observacao
+remetente_exibido,atendimento@correios-entregas[.]example,domínio lookalike (simulação)
+reply_to,suporte-entregas@resposta-rapida[.]example,domínio divergente do remetente
+return_path,bounce@envios-rapidos[.]example,terceiro domínio; domínio avaliado no SPF
+ip_origem_submissao,198[.]51[.]100[.]23,cliente que submeteu ao primeiro servidor; faixa de documentação
+ip_relay_envio,203[.]0[.]113[.]45,servidor que entregou ao MX de destino; faixa de documentação
+url,hxxps://correios-taxa-regularizacao[.]example/pagar?codigo=BR123456789,texto do link imitava o site oficial
+assunto,URGENTE: sua encomenda sera devolvida hoje - regularize a taxa,isca de urgência
+message_id,20261214091228.8f3ka91@envios-rapidos[.]example,domínio do Message-ID diverge do remetente exibido
