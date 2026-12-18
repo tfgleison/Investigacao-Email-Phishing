@@ -31,8 +31,8 @@ Isso é prática padrão de analistas de segurança ao compartilhar indicadores:
 2. Triagem de conteúdo: urgência, saudação genérica, pagamento pequeno e divergência entre texto e destino do link.
 3. Cabeçalhos: `From`, `Reply-To`, `Return-Path`, cadeia `Received`, `Message-ID` e `X-Mailer` analisados campo a campo.
 4. Autenticação: SPF, DKIM e DMARC interpretados a partir do `Authentication-Results`.
-5. **Link**: URL extraída como texto, defanged e decomposta, sem nenhum acesso à página.
-6. **IOCs**: indicadores consolidados em tabela e em [`iocs.csv`](iocs.csv), todos defanged.
+5. Link: URL extraída como texto, defanged e decomposta, sem nenhum acesso à página.
+6. IOCs: indicadores consolidados em tabela e em [`iocs.csv`](iocs.csv), todos defanged.
 7. Resposta recomendada: bloqueio no gateway, busca em outras caixas, verificação de cliques, acionamento do banco/MED do Pix em caso de pagamento e comunicado aos usuários.
 8. Automação: [`parse_eml.py`](parse_eml.py), script Python só com biblioteca padrão, extrai cabeçalhos, autenticação e links com defang, sem acessar nenhuma URL; a saída foi conferida contra a leitura manual.
 
