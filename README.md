@@ -4,9 +4,9 @@
 
 Investigação de um e-mail de phishing em ambiente controlado, seguindo o fluxo de um analista SOC: preservação da evidência, análise de conteúdo e cabeçalhos, verificação de autenticação (SPF, DKIM e DMARC), análise do link sem acessá-lo, extração de IOCs e relatório de incidente com resposta recomendada.
 
-> **Transparência:** análise assistida por IA, executada e validada pelo autor, hash da evidência, execução do script na própria máquina e conferência da saída contra a leitura dos cabeçalhos. A seção "O que eu validei por conta própria", no relatório, lista as checagens que consigo explicar sem consultar nada.
+> **Transparência:** análise executada com apoio de IA e validada integralmente pelo autor, hash da evidência, execução do script na própria máquina e conferência da saída contra a leitura dos cabeçalhos. A seção "O que eu validei por conta própria", no relatório, lista as checagens que consigo explicar sem consultar nada.
 >
-> A amostra analisada é **simulada**, criada para este laboratório, imitando o golpe da "taxa de regularização de encomenda". Todos os domínios usam `.example` e os IPs são de faixas de documentação, nenhum link é real e nenhum dado pessoal foi utilizado.
+> A amostra analisada é simulada, criada para este laboratório, imitando o golpe da "taxa de regularização de encomenda". Todos os domínios usam `.example` e os IPs são de faixas de documentação, nenhum link é real e nenhum dado pessoal foi utilizado.
 
 ## Resumo do caso
 
