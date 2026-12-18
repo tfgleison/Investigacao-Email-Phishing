@@ -11,7 +11,7 @@ Investigação de um e-mail de phishing em ambiente controlado, seguindo o fluxo
 ## Resumo do caso
 
 - Isca: cobrança urgente de taxa para liberar uma encomenda supostamente retida.
-- **Veredito:** phishing, confiança alta.
+- Veredito: phishing, confiança alta.
 - Evidências principais: SPF `fail`, DKIM ausente e DMARC `fail`; remetente, `Reply-To` e `Return-Path` em três domínios diferentes; texto do link imitando o site oficial, com destino em domínio lookalike; urgência artificial com prazo de 2 horas.
 - Impacto potencial: coleta de dados pessoais (nome, CPF, endereço) e pagamento Pix de R$ 67,69 para conta do golpista, mesma isca, mesmo valor e mesma marca da campanha real identificada pela ESET em dezembro de 2026, que, nas fontes consultadas, usa páginas falsas e SMS; aqui o vetor e-mail é o cenário de laboratório.
 
