@@ -4,6 +4,14 @@
 
 Investigação de um e-mail de phishing em ambiente controlado, seguindo o fluxo de um analista SOC: preservação da evidência, análise de conteúdo e cabeçalhos, verificação de autenticação (SPF, DKIM e DMARC), análise do link sem acessá-lo, extração de IOCs e relatório de incidente com resposta recomendada.
 
+## Por que criei este projeto
+
+Depois de concluir a certificação Google Cybersecurity, eu queria transformar estudo em prática e treinar o fluxo completo de uma investigação de phishing: preservar a evidência, analisar cabeçalhos e autenticação, examinar o link sem clicar, extrair indicadores com segurança e registrar um veredito que outra pessoa consiga reproduzir.
+
+## O que aprendi
+
+Um sinal isolado não fecha uma investigação. A parte comportamental explica por que a vítima clica: urgência, valor pequeno e expectativa de receber uma encomenda. A parte técnica mostra por que a mensagem não é legítima: domínios divergentes, autenticação sem alinhamento e texto do link diferente do destino real.
+
 > **Transparência:** Análise executada com apoio de IA e validada integralmente pelo autor, hash da evidência, execução do script na própria máquina e conferência da saída contra a leitura dos cabeçalhos. A seção "O que eu validei por conta própria", no relatório, lista as checagens efetuadas.
 >
 > A amostra analisada é simulada, criada para este laboratório, imitando o golpe da "taxa de regularização de encomenda". Todos os domínios usam `.example` e os IPs são de faixas de documentação, nenhum link é real e nenhum dado pessoal foi utilizado.
