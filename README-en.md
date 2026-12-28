@@ -2,7 +2,21 @@
 
 [Versão em português](README.md)
 
-Investigation of a phishing email in a controlled lab, following a SOC analyst workflow: evidence preservation, content and header analysis, email authentication checks (SPF, DKIM and DMARC), link analysis without visiting it, IOC extraction, and an incident report with a recommended response.
+You get an email saying your parcel was held and you must pay a R$ 67.69 fee within 2 hours to release the delivery. The link looks like it belongs to Correios, the Brazilian postal service. It is a scam, and this project shows how I proved it without clicking anything.
+
+**What was done:** I investigated the message the way a SOC analyst would: preserved the evidence with a hash, analyzed content and headers, checked email authentication (SPF, DKIM and DMARC), examined the link without visiting it, extracted the indicators of compromise (IOCs) safely, and closed with a verdict and a recommended response.
+
+**What I found:** phishing, with high confidence. Authentication failed all three checks, sender, reply-to and return-path sat on three different domains, and the link text imitated the official website while pointing to a fake domain.
+
+**Why it matters:** this scam is real in Brazil, with the same lure and the same amount. Whoever clicks hands over personal data and pays the Pix transfer to the scammer. The project shows that legitimate email can be told apart from a scam with evidence, not guesswork, and that the investigation can be recorded so someone else can reproduce it.
+
+## Why I created this project
+
+After finishing the Google Cybersecurity Certificate, I wanted to turn study into practice and train the full phishing investigation workflow: preserve the evidence, analyze headers and authentication, examine the link without clicking, extract indicators safely and record a verdict someone else can reproduce.
+
+## What I learned
+
+A single signal does not close an investigation. The behavioral side explains why the victim clicks: urgency, a small amount and the expectation of receiving a parcel. The technical side shows why the message is not legitimate: mismatched domains, authentication without alignment and link text different from the real destination.
 
 > **Transparency:** AI-assisted analysis, executed and validated by the author, evidence hash, running the script on his own machine, and checking its output against the header reading. The "What I validated myself" section in the report lists the checks I can explain without looking anything up.
 >

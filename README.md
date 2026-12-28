@@ -2,7 +2,13 @@
 
 [English version](README-en.md)
 
-Investigação de um e-mail de phishing em ambiente controlado, seguindo o fluxo de um analista SOC: preservação da evidência, análise de conteúdo e cabeçalhos, verificação de autenticação (SPF, DKIM e DMARC), análise do link sem acessá-lo, extração de IOCs e relatório de incidente com resposta recomendada.
+Você recebe um e-mail dizendo que sua encomenda foi retida e que precisa pagar uma taxa de R$ 67,69 em até 2 horas para liberar a entrega. O link parece ser dos Correios. É golpe, e este projeto mostra como eu provei isso sem clicar em nada.
+
+**O que foi feito:** investiguei a mensagem como um analista SOC faria: preservei a evidência com hash, analisei conteúdo e cabeçalhos, verifiquei a autenticação do e-mail (SPF, DKIM e DMARC), examinei o link sem acessá-lo, extraí os indicadores de comprometimento (IOCs) de forma segura e fechei com veredito e resposta recomendada.
+
+**O que encontrei:** phishing, com confiança alta. A autenticação falhou nas três verificações, remetente, resposta e retorno estavam em três domínios diferentes e o texto do link imitava o site oficial apontando para um domínio falso.
+
+**Por que isso importa:** esse golpe existe de verdade no Brasil, com a mesma isca e o mesmo valor. Quem clica entrega dados pessoais e paga o Pix para o golpista. O projeto mostra que dá para separar e-mail legítimo de golpe com evidência, não com achismo, e registrar a investigação de um jeito que outra pessoa consiga reproduzir.
 
 ## Por que criei este projeto
 
