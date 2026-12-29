@@ -63,7 +63,7 @@ A cadeia `Received` é lida de baixo para cima: o último servidor que tocou a m
 - DKIM = none. Sem assinatura criptográfica, para o DMARC, ela precisaria ser de domínio alinhado ao `From`.
 - DMARC = fail (p=none). DMARC exige SPF ou DKIM alinhado ao domínio do `From` (`correios-entregas[.]example`), nenhum dos dois alinha, logo falha. A política `p=none` (monitorar, não rejeitar) é coerente com domínio lookalike controlado pelo atacante, `p=reject` faria sentido se o `From` falsificasse exatamente o domínio oficial, cuja política seria da vítima. Com `p=none`, a entrega é esperada, se um dia houver `reject` com entrega, causas como allowlist ou gateway só marcando são hipóteses a investigar, não fato.
 
-Por que o alinhamento DMARC falhou: o DMARC não pergunta apenas "SPF/DKIM passaram?", e sim "passaram para um domínio alinhado ao `From` que o usuário vê?". Aqui o SPF foi avaliado no domínio do `Return-Path`, diferente do `From`, e não há DKIM. Sem nenhum dos dois alinhado, o DMARC falha. E o inverso também importa: atacante que controla o domínio lookalike pode fazer SPF e DKIM passarem no domínio dele, autenticação OK prova que o domínio emissor autorizou o envio, não que o emissor é quem diz ser.
+**Por que o alinhamento DMARC falhou:** o DMARC não pergunta apenas "SPF/DKIM passaram?", e sim "passaram para um domínio alinhado ao `From` que o usuário vê?". Aqui o SPF foi avaliado no domínio do `Return-Path`, diferente do `From`, e não há DKIM. Sem nenhum dos dois alinhado, o DMARC falha. E o inverso também importa: atacante que controla o domínio lookalike pode fazer SPF e DKIM passarem no domínio dele, autenticação OK prova que o domínio emissor autorizou o envio, não que o emissor é quem diz ser.
 
 ### 4.4 Link
 
@@ -83,11 +83,11 @@ Os mesmos indicadores estão em `iocs.csv`, todos defanged:
 |---|---|---|
 | Remetente exibido | atendimento@correios-entregas[.]example | Domínio lookalike (simulação) |
 | Reply-To | suporte-entregas@resposta-rapida[.]example | Domínio divergente |
-| Return-Path | bounce@envios-rapidos[.]example | Terceiro domínio; avaliado no SPF |
+| Return-Path | bounce@envios-rapidos[.]example | Terceiro domínio, avaliado no SPF |
 | IP de origem/submissão | 198[.]51[.]100[.]23 | Faixa de documentação |
 | IP do relay de envio | 203[.]0[.]113[.]45 | Faixa de documentação |
 | URL | hxxps://correios-taxa-regularizacao[.]example/pagar?codigo=BR123456789 | Texto do link imitava o site oficial |
-| Assunto | URGENTE: sua encomenda sera devolvida hoje - regularize a taxa | Isca de urgência |
+| Assunto | URGENTE: sua encomenda sera devolvida hoje, regularize a taxa | Isca de urgência |
 | Message-ID | 20261214091228.8f3ka91@envios-rapidos[.]example | Domínio diverge do remetente |
 
 ## 6. Impacto e risco
@@ -98,30 +98,30 @@ Se a vítima clicasse: página falsa de rastreamento coletando dados pessoais (n
 
 1. Reportar pelo botão de phishing/encaminhar ao time de segurança e remover das caixas.
 2. Bloquear remetente: domínios e URL no gateway de e-mail e no proxy/DNS.
-3. Buscar em todas as caixas por assunto, `Message-ID` e domínios dos IOCs; remover cópias entregues.
-4. Verificar cliques em logs de proxy/DNS (a regra Sigma em `regras-deteccao/dns_correios_lookalike.yml` cobre essa pergunta: domínio contendo "correios" fora do domínio oficial, em logs de DNS/proxy); quem clicou e/ou inseriu dados: trocar senha, revogar sessões, confirmar MFA e monitorar a conta.
-5. Se houve pagamento Pix: acionar o banco imediatamente pelos canais oficiais e pedir o MED (Mecanismo Especial de Devolução); registrar boletim de ocorrência e guardar comprovantes.
+3. Buscar em todas as caixas por assunto, `Message-ID` e domínios dos IOCs, remover cópias entregues.
+4. Verificar cliques em logs de proxy/DNS (a regra Sigma em `regras-deteccao/dns_correios_lookalike.yml` cobre essa pergunta: domínio contendo "correios" fora do domínio oficial, em logs de DNS/proxy), quem clicou e/ou inseriu dados: trocar senha, revogar sessões, confirmar MFA e monitorar a conta.
+5. Se houve pagamento Pix: acionar o banco imediatamente pelos canais oficiais e pedir o MED (Mecanismo Especial de Devolução), registrar boletim de ocorrência e guardar comprovantes.
 6. Comunicado curto aos usuários com o exemplo defanged, reforçado antes de datas de pico de compras (conscientização com calendário).
 
 ## 8. Camada GRC
 
 Mapeamento didático, não parecer jurídico.
 
-- LGPD/ANPD (árvore de decisão): houve dado pessoal afetado? O incidente pode causar risco ou dano relevante (afetando significativamente interesses/direitos e envolvendo, por exemplo, dado financeiro ou de autenticação)? Se sim, o controlador comunica a ANPD e os titulares em três dias úteis do conhecimento de que o incidente afetou dados pessoais, com complementação em até 20 dias úteis (Resolução CD/ANPD nº 15/2024, arts. 6º e 9º; prazos em dobro para agentes de pequeno porte). Antes de concluir, uma pergunta a mais: o dado está sob responsabilidade do controlador (a empresa)? Se um funcionário informa o CPF pessoal dele num site golpista, fora dos sistemas da empresa, o enquadramento pode mudar, ponto a confirmar com o jurídico/DPO. Independentemente de comunicação, o incidente deve ser **registrado e o registro guardado por pelo menos cinco anos** (Resolução CD/ANPD nº 15/2024), o que conecta com o controle 5.28 de coleta e preservação de evidências. Nesta simulação: não aplicável, pois não há dado pessoal real, o fluxo fica documentado para um caso real.
-- ISO/IEC 27001:2022 (Anexo A): 5.7 inteligência de ameaças; 5.24-5.28 gestão de incidentes (5.28 coleta de evidências, ligada ao hash); 6.3 conscientização, educação e treinamento; 8.23 filtragem web.
+- LGPD/ANPD (árvore de decisão): houve dado pessoal afetado? O incidente pode causar risco ou dano relevante (afetando significativamente interesses/direitos e envolvendo, por exemplo, dado financeiro ou de autenticação)? Se sim, o controlador comunica a ANPD e os titulares em três dias úteis do conhecimento de que o incidente afetou dados pessoais, com complementação em até 20 dias úteis (Resolução CD/ANPD nº 15/2024, arts. 6º e 9º, prazos em dobro para agentes de pequeno porte). Antes de concluir, uma pergunta a mais: o dado está sob responsabilidade do controlador (a empresa)? Se um funcionário informa o CPF pessoal dele num site golpista, fora dos sistemas da empresa, o enquadramento pode mudar, ponto a confirmar com o jurídico/DPO. Independentemente de comunicação, o incidente deve ser registrado e o registro armazenado por pelo menos cinco anos (Resolução CD/ANPD nº 15/2024), o que conecta com o controle 5.28 de coleta e preservação de evidências. Nesta simulação: não aplicável, pois não há dado pessoal real, o fluxo fica documentado para um caso real.
+- ISO/IEC 27001:2022 (Anexo A): 5.7 inteligência de ameaças, 5.24-5.28 gestão de incidentes (5.28 coleta de evidências, ligada ao hash), 6.3 conscientização, educação e treinamento, 8.23 filtragem web.
 - NIST CSF 2.0: DE.AE (análise de eventos), DE.CM (monitoramento, a regra Sigma), RS.MA (gestão do incidente), RS.AN (análise), RS.CO (comunicação), RS.MI (mitigação), PR.AT (conscientização).
 - MITRE ATT&CK: T1566.002 (Spearphishing Link), T1598.003 (Phishing for Information: Spearphishing Link, a coleta de CPF/endereço), T1204.001 (User Execution: Malicious Link, se houvesse clique), T1583.001 (Acquire Infrastructure: Domains, o lookalike).
 - Lições aprendidas e donos de ação (RACI simples): gateway de e-mail (bloqueio e busca retroativa, time de segurança), detecção de clique (SOC), comunicação a usuários (segurança + comunicação interna), decisão LGPD (DPO/encarregado com jurídico).
 
 ## 9. Evidências
 
-- `evidencias/parse-eml-terminal.png`, execução do `parse_eml.py` pelo autor sobre a amostra congelada; a saída confirma os três domínios divergentes, SPF `fail`, DKIM `none`, DMARC `fail` e o link com texto citando domínio diferente do destino, em concordância com a leitura manual dos cabeçalhos.
+- `evidencias/parse-eml-terminal.png`, execução do `parse_eml.py` pelo autor sobre a amostra congelada, a saída confirma os três domínios divergentes, SPF `fail`, DKIM `none`, DMARC `fail` e o link com texto citando domínio diferente do destino, em concordância com a leitura manual dos cabeçalhos.
 - `hashes.txt`, SHA-256 da amostra, calculado pelo autor antes da análise.
 - `iocs.csv`, os 8 indicadores da seção 5, defanged, em formato reutilizável.
 
 ## 10. Limitações
 
-Amostra simulada com domínios `.example` e IPs de documentação: sem reputação externa consultável, sem acesso à página do link (por segurança) e sem logs reais de gateway/proxy. Os resultados de autenticação foram construídos para o laboratório (infraestrutura do atacante mal configurada); campanhas reais frequentemente apresentam SPF/DKIM válidos no domínio lookalike, o que não muda o veredito quando o domínio é falso.
+Amostra simulada com domínios `.example` e IPs de documentação: sem reputação externa consultável, sem acesso à página do link (por segurança) e sem logs reais de gateway/proxy. Os resultados de autenticação foram construídos para o laboratório (infraestrutura do atacante mal configurada), campanhas reais frequentemente apresentam SPF/DKIM válidos no domínio lookalike, o que não muda o veredito quando o domínio é falso.
 
 ## 11. O que eu validei por conta própria
 
@@ -142,11 +142,11 @@ Hipótese testada: comunicado verdadeiro dos Correios com autenticação mal con
 
 | Peso | Evidência | Por quê |
 |---|---|---|
-| Forte | Texto do link ≠ destino; domínio lookalike | Incompatível com envio legítimo |
+| Forte | Texto do link ≠ destino, domínio lookalike | Incompatível com envio legítimo |
 | Forte | SPF `fail` + DKIM ausente + DMARC `fail` sem alinhamento | O e-mail não prova a identidade que exibe |
 | Média | Três domínios divergentes (`From`/`Reply-To`/`Return-Path`) | Infraestrutura fragmentada, típica de golpe |
 | Média | Urgência de 2 horas + saudação genérica | Engenharia social, mas também aparece em marketing agressivo |
-| Fraca | `X-Mailer: PHPMailer` | Uso legítimo é comum; só vale como pivô combinado |
+| Fraca | `X-Mailer: PHPMailer` | Uso legítimo é comum, só vale como pivô combinado |
 | Fraca | Falta de acentuação | Sinal de descuido, não de fraude por si só |
 
 ## 13. Vieses explorados e previsão (hipótese)
@@ -159,7 +159,7 @@ Hipótese testada: comunicado verdadeiro dos Correios com autenticação mal con
 | Ancoragem em valor pequeno | R$ 67,69 parece "só uma taxa" | Valor baixo não reduz o risco: o dano maior é o dado coletado |
 | Previsibilidade sazonal | Campanha em pico de compras e entregas | Reforçar o comunicado antes das datas de pico |
 
-O valor também é calibrado: a faixa de R$ 57-77 é baixa o bastante para parecer taxa e alta o bastante para compensar em escala; a ESET alerta ainda para variações do valor durante o processo, sugerindo ajuste para extrair mais da vítima.
+O valor também é calibrado: a faixa de R$ 57-77 é baixa o bastante para parecer taxa e alta o bastante para compensar em escala, a ESET alerta ainda para variações do valor durante o processo, sugerindo ajuste para extrair mais da vítima.
 
 **Previsão, rotulada como hipótese:** como a isca se apoia em picos de compra e a campanha foi identificada em novembro, antes da Black Friday, é plausível reaparição no Natal, na janela de entregas de janeiro e em picos seguintes de consumo (ex.: Dia do Consumidor, em março), com variações de marca (transportadoras e marketplaces). É inferência sobre comportamento de consumo a partir das fontes citadas, não fato confirmado, e é a base para reforçar o comunicado da seção 7 antes dessas datas.
 
