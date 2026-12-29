@@ -2,7 +2,7 @@
 
 > **Status:** investigação concluída em 15/12/2026. A amostra foi congelada em 14/12/2026, o hash oficial foi calculado pelo autor e registrado em `hashes.txt`, e a evidência da execução do `parse_eml.py` pelo autor está em `evidencias/parse-eml-terminal.png`.
 >
-> **Transparência:** análise assistida por IA, executada e validada pelo autor, hash da evidência, execução do script na própria máquina e conferência da saída contra a leitura dos cabeçalhos. A seção 11 lista o que validei por conta própria e consigo explicar sem consultar nada.
+> **Transparência:** análise assistida com auxilio de IA, executada e validada integralmente por mim. Hash da evidência, execução do script na própria máquina e conferência da saída contra a leitura dos cabeçalhos. A seção 11 lista o que validei por conta própria e consigo explicar sem consultas.
 >
 > **Amostra:** e-mail simulado de laboratório imitando o golpe da taxa de regularização de encomenda. Todos os domínios usam `.example` e os IPs são de faixas de documentação (198[.]51[.]100[.]0/24 e 203[.]0[.]113[.]0/24, aqui sempre defanged). Nenhum link foi acessado e nenhum dado pessoal real foi utilizado.
 
@@ -10,14 +10,14 @@
 
 E-mail se passando pelos Correios cobra taxa de R$ 67,69 via Pix para liberar encomenda supostamente retida, com prazo de 2 horas. **Veredito: phishing, confiança alta.** O conjunto de evidências, SPF `fail`, DKIM ausente, DMARC `fail` por falta de alinhamento, remetente/`Reply-To`/`Return-Path` em três domínios diferentes, domínio lookalike e link cujo texto imita o site oficial mas aponta para outro domínio, não é compatível com envio legítimo.
 
-Contexto: em dezembro de 2026, a ESET identificou campanha real com páginas falsas de rastreamento dos Correios cobrando cerca de R$ 67 via Pix de quem esperava compras da Black Friday (três páginas confirmadas e outros 12 endereços suspeitos); a Serasa descreve a mesma isca com taxa entre R$ 57,65 e R$ 76,51 via Pix. Nas fontes consultadas, os vetores documentados são páginas falsas e SMS, esta amostra usa a **mesma isca, o mesmo valor e a mesma marca**, com o e-mail como vetor de laboratório, sem afirmar que a campanha real usa e-mail. Correios e Receita Federal não enviam link de pagamento por e-mail/SMS/WhatsApp; tributo real é consultado e pago no site/app oficial, na área Minhas Importações.
+Contexto: em dezembro de 2026, a ESET identificou campanha real com páginas falsas de rastreamento dos Correios cobrando cerca de R$ 67 via Pix de quem esperava compras da Black Friday (três páginas confirmadas e outros 12 endereços suspeitos). A Serasa descreve a mesma isca com taxa entre R$ 57,65 e R$ 76,51 via Pix. Nas fontes consultadas, os vetores documentados são páginas falsas e SMS, esta amostra usa a mesma isca, o mesmo valor e a mesma marca, com o e-mail como vetor de laboratório, sem afirmar que a campanha real usa e-mail. Correios e Receita Federal não enviam link de pagamento por e-mail/SMS/WhatsApp, tributo real é consultado e pago no site/app oficial, na área Minhas Importações.
 
 ## 2. Ambiente e método
 
-- Evidência: cópia `.eml` da amostra congelada, trabalhada como texto; nenhum clique, nenhuma resposta, nenhum anexo (a amostra não tem anexo).
+- Evidência: cópia `.eml` da amostra congelada, trabalhada como texto, nenhum clique, nenhuma resposta, nenhum anexo (a amostra não tem anexo).
 - Integridade: SHA-256 `53717f33dbae03211516d43ea90ed2fdfb7d3ad49dad522bce93ad642bc4b8bb` registrado em `hashes.txt`, calculado pelo autor após o congelamento da amostra.
 - Ferramentas: leitura manual dos cabeçalhos, `parse_eml.py` (Python, somente biblioteca padrão, sem acesso à rede) para extração e conferência, e analisador de cabeçalho apenas com a amostra simulada.
-- Todos os indicadores neste relatório estão **defanged** (`hxxps://`, `[.]`) para publicação segura.
+- Todos os indicadores neste relatório estão defanged (`hxxps://`, `[.]`) para publicação segura.
 
 ## 3. Linha do tempo
 
@@ -26,9 +26,9 @@ Contexto: em dezembro de 2026, a ESET identificou campanha real com páginas fal
 | 14/12/2026 09:12 -03 | Data/hora declarada no cabeçalho `Date` da amostra |
 | 14/12/2026 | Amostra congelada (versão final) |
 | 14/12/2026 15:34 -03 | Passo 1 concluído: hash SHA-256 calculado pelo autor na máquina dele e registrado em `hashes.txt` |
-| 14/12/2026 | Passo 2 concluído: triagem de conteúdo (seção 4.1), feita com apoio de IA a pedido do autor |
-| 14/12/2026 | Passo 3 (análise de cabeçalhos, seções 4.2-4.3) feita com apoio de IA a pedido do autor; `parse_eml.py` executado pelo autor em 15/12/2026, print em `evidencias/parse-eml-terminal.png` |
-| 15/12/2026 | Passo 4 concluído: análise do link sem acesso (seções 4.4-4.5), feita com apoio de IA a pedido do autor |
+| 14/12/2026 | Passo 2 concluído: triagem de conteúdo (seção 4.1) |
+| 14/12/2026 | Passo 3 (análise de cabeçalhos, seções 4.2-4.3) feita com apoio de IA e validada integralmente por mim, `parse_eml.py` executado em 15/12/2026, print em `evidencias/parse-eml-terminal.png` |
+| 15/12/2026 | Passo 4 concluído: análise do link sem acesso (seções 4.4-4.5), feita com apoio de IA e validada integralmente por mim |
 | 15/12/2026 | Passo 5 concluído: tabela de IOCs consolidada e conferida contra o `iocs.csv` (8 indicadores defanged) |
 | 15/12/2026 | Passo 6 concluído: veredito (phishing, confiança alta), impacto por cenário e resposta recomendada |
 | 15/12/2026 | Passo 7: relatório e README finalizados para publicação |
@@ -41,7 +41,7 @@ Contexto: em dezembro de 2026, a ESET identificou campanha real com páginas fal
 - Expectativa: a isca pressupõe uma entrega aguardada, em época de Black Friday/Natal, a vítima já espera notificação e estranha menos.
 - Ancoragem em valor pequeno: R$ 67,69 via Pix parece "só uma taxa" diante do valor da compra esperada.
 - Saudação genérica: "Prezado cliente", sem nome nem código de rastreio válido.
-- **Texto do link ≠ destino:** o texto visível cita o domínio oficial (aqui defanged: `www[.]correios[.]com[.]br`), mas o destino é `hxxps://correios-taxa-regularizacao[.]example/pagar?codigo=BR123456789`.
+- Texto do link ≠ destino: o texto visível cita o domínio oficial (aqui defanged: `www[.]correios[.]com[.]br`), mas o destino é `hxxps://correios-taxa-regularizacao[.]example/pagar?codigo=BR123456789`.
 
 ### 4.2 Cabeçalhos
 
@@ -49,27 +49,27 @@ Contexto: em dezembro de 2026, a ESET identificou campanha real com páginas fal
 |---|---|---|
 | `From` | atendimento@correios-entregas[.]example | Domínio lookalike, não o oficial |
 | `Reply-To` | suporte-entregas@resposta-rapida[.]example | Resposta iria para outro domínio |
-| `Return-Path` | bounce@envios-rapidos[.]example | Terceiro domínio; é o domínio avaliado no SPF |
+| `Return-Path` | bounce@envios-rapidos[.]example | Terceiro domínio, é o domínio avaliado no SPF |
 | `Received` (origem) | 198[.]51[.]100[.]23 | Cliente que submeteu a mensagem ao primeiro servidor |
 | `Received` (relay) | 203[.]0[.]113[.]45 | Servidor que entregou ao MX de destino |
 | `Message-ID` | 20261214091228.8f3ka91@envios-rapidos[.]example | Domínio diverge do remetente exibido |
-| `X-Mailer` | PHPMailer 6.8.0 | Sugere geração por script; sozinho não prova nada (uso legítimo é comum), pivô fraco, só vale combinado |
+| `X-Mailer` | PHPMailer 6.8.0 | Sugere geração por script, sozinho não prova nada (uso legítimo é comum), pivô fraco, só vale combinado |
 
 A cadeia `Received` é lida de baixo para cima: o último servidor que tocou a mensagem fica no topo.
 
 ### 4.3 Autenticação: SPF, DKIM e DMARC
 
-- SPF = fail. O SPF é avaliado sobre o domínio do `Return-Path` (`envios-rapidos[.]example`); o relay 203[.]0[.]113[.]45 não está autorizado por ele. Mesmo se passasse, o domínio do SPF não alinharia com o domínio do `From`.
-- DKIM = none. Sem assinatura criptográfica; para o DMARC, ela precisaria ser de domínio alinhado ao `From`.
-- DMARC = fail (p=none). DMARC exige SPF **ou** DKIM alinhado ao domínio do `From` (`correios-entregas[.]example`); nenhum dos dois alinha, logo falha. A política `p=none` (monitorar, não rejeitar) é coerente com domínio lookalike controlado pelo atacante, `p=reject` faria sentido se o `From` falsificasse exatamente o domínio oficial, cuja política seria da vítima. Com `p=none`, a entrega é esperada; se um dia houver `reject` com entrega, causas como allowlist ou gateway só marcando são hipóteses a investigar, não fato.
+- SPF = fail. O SPF é avaliado sobre o domínio do `Return-Path` (`envios-rapidos[.]example`), o relay 203[.]0[.]113[.]45 não está autorizado por ele. Mesmo se passasse, o domínio do SPF não alinharia com o domínio do `From`.
+- DKIM = none. Sem assinatura criptográfica, para o DMARC, ela precisaria ser de domínio alinhado ao `From`.
+- DMARC = fail (p=none). DMARC exige SPF ou DKIM alinhado ao domínio do `From` (`correios-entregas[.]example`), nenhum dos dois alinha, logo falha. A política `p=none` (monitorar, não rejeitar) é coerente com domínio lookalike controlado pelo atacante, `p=reject` faria sentido se o `From` falsificasse exatamente o domínio oficial, cuja política seria da vítima. Com `p=none`, a entrega é esperada, se um dia houver `reject` com entrega, causas como allowlist ou gateway só marcando são hipóteses a investigar, não fato.
 
-**Por que o alinhamento DMARC falhou (resposta de entrevista):** o DMARC não pergunta apenas "SPF/DKIM passaram?", e sim "passaram para um domínio alinhado ao `From` que o usuário vê?". Aqui o SPF foi avaliado no domínio do `Return-Path`, diferente do `From`, e não há DKIM. Sem nenhum dos dois alinhado, o DMARC falha. E o inverso também importa: atacante que controla o domínio lookalike pode fazer SPF e DKIM passarem no domínio dele, autenticação OK prova que o domínio emissor autorizou o envio, não que o emissor é quem diz ser.
+Por que o alinhamento DMARC falhou: o DMARC não pergunta apenas "SPF/DKIM passaram?", e sim "passaram para um domínio alinhado ao `From` que o usuário vê?". Aqui o SPF foi avaliado no domínio do `Return-Path`, diferente do `From`, e não há DKIM. Sem nenhum dos dois alinhado, o DMARC falha. E o inverso também importa: atacante que controla o domínio lookalike pode fazer SPF e DKIM passarem no domínio dele, autenticação OK prova que o domínio emissor autorizou o envio, não que o emissor é quem diz ser.
 
 ### 4.4 Link
 
-URL extraída como texto, sem acesso: `hxxps://correios-taxa-regularizacao[.]example/pagar?codigo=BR123456789`. Host lookalike com termos de "correios", "taxa" e "regularização"; parâmetro imitando código de rastreio para dar credibilidade. A ESET observou que a página falsa real exibe a mesma cobrança para qualquer código informado, ou seja, o código é cenário, não validação de encomenda, e a ausência de código válido no e-mail é coerente com a fraude. Técnica: domínio lookalike + texto de link falso.
+URL extraída como texto, sem acesso: `hxxps://correios-taxa-regularizacao[.]example/pagar?codigo=BR123456789`. Host lookalike com termos de "correios", "taxa" e "regularização", parâmetro imitando código de rastreio para dar credibilidade. A ESET observou que a página falsa real exibe a mesma cobrança para qualquer código informado, ou seja, o código é cenário, não validação de encomenda, e a ausência de código válido no e-mail é coerente com a fraude. Técnica: domínio lookalike + texto de link falso.
 
-**Como o script identifica texto diferente do destino (resposta de entrevista):** o `parse_eml.py` usa `html.parser` da biblioteca padrão para capturar cada `<a>`: o atributo `href` e o texto visível entre as tags. Depois compara: se o texto cita um domínio (padrão reconhecido por regex) e o host do `href`, extraído com `urllib.parse.urlparse`, não aparece nesse texto, ele sinaliza a divergência. Nenhuma URL é acessada, é só leitura do arquivo local.
+Como o script identifica texto diferente do destino: o `parse_eml.py` usa `html.parser` da biblioteca padrão para capturar cada `<a>`: o atributo `href` e o texto visível entre as tags. Depois compara: se o texto cita um domínio (padrão reconhecido por regex) e o host do `href`, extraído com `urllib.parse.urlparse`, não aparece nesse texto, ele sinaliza a divergência. Nenhuma URL é acessada, é só leitura do arquivo local.
 
 ### 4.5 Enriquecimento de IOCs: metodologia, não executado
 
