@@ -2,7 +2,7 @@
 
 [English version](README-en.md)
 
-Você recebe um e-mail dizendo que sua encomenda foi retida e que precisa pagar uma taxa de R$ 67,69 em até 2 horas para liberar a entrega. O link parece ser dos Correios. É golpe, e este projeto mostra como eu provei isso sem clicar em nada.
+Você recebe um e-mail dizendo que sua encomenda foi retida e que precisa pagar uma taxa de R$ 67,69 em até 2 horas para liberar a entrega. O link parece ser dos Correios. É golpe, e este projeto prova isso sem clicar em nada.
 
 **O que foi feito:** investiguei a mensagem como um analista SOC faria: preservei a evidência com hash, analisei conteúdo e cabeçalhos, verifiquei a autenticação do e-mail (SPF, DKIM e DMARC), examinei o link sem acessá-lo, extraí os indicadores de comprometimento (IOCs) de forma segura e fechei com veredito e resposta recomendada.
 
@@ -18,7 +18,7 @@ Depois de concluir a certificação Google Cybersecurity, eu queria transformar 
 
 Um sinal isolado não fecha uma investigação. A parte comportamental explica por que a vítima clica: urgência, valor pequeno e expectativa de receber uma encomenda. A parte técnica mostra por que a mensagem não é legítima: domínios divergentes, autenticação sem alinhamento e texto do link diferente do destino real.
 
-> **Transparência:** Análise executada com apoio de IA e validada integralmente pelo autor, hash da evidência, execução do script na própria máquina e conferência da saída contra a leitura dos cabeçalhos. A seção "O que eu validei por conta própria", no relatório, lista as checagens efetuadas.
+> **Transparência:** Análise executada com apoio de IA e validada integralmente por mim. Hash da evidência, execução do script na própria máquina e conferência da saída contra a leitura dos cabeçalhos. A seção "O que eu validei por conta própria", no relatório, lista as checagens efetuadas.
 >
 > A amostra analisada é simulada, criada para este laboratório, imitando o golpe da "taxa de regularização de encomenda". Todos os domínios usam `.example` e os IPs são de faixas de documentação, nenhum link é real e nenhum dado pessoal foi utilizado.
 
